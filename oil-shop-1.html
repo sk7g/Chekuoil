@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ChekkunOil | சுத்தமான எண்ணெய்</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Noto+Sans+Tamil:wght@400;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --gold-bright: #F5C518;
+    --gold-deep:   #C8860A;
+    --gold-dark:   #8B5E04;
+    --amber:       #E07B00;
+    --amber-light: #FFA928;
+    --cream:       #FFF8E7;
+    --cream-dark:  #F5E8C8;
+    --brown:       #5C3A1E;
+    --white:       #FFFDF5;
+    --green-ok:    #2E7D32;
+    --shadow-gold: 0 4px 24px rgba(200,134,10,0.25);
+    --shadow-deep: 0 8px 40px rgba(91,58,4,0.3);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Baloo 2', 'Noto Sans Tamil', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ──────────────────── GRAIN OVERLAY ──────────────────── */
+  body::before {
+    content:'';
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  /* ──────────────────── TOP BAR ──────────────────── */
+  .topbar {
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--amber) 60%, var(--gold-bright) 100%);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top:0; z-index:100;
+    box-shadow: var(--shadow-deep);
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-icon { font-size: 2.2rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+  .logo-text { font-size: 1.4rem; font-weight:800; color:#fff; letter-spacing:0.5px; line-height:1.1; }
+  .logo-sub  { font-size: 0.72rem; color: #ffe7a0; font-weight:400; }
+
+  /* Language Toggle */
+  .lang-toggle {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.6);
+    border-radius: 50px;
+    display: flex;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+  }
+  .lang-btn {
+    padding: 8px 18px;
+    font-size: 1rem; font-weight:700;
+    cursor: pointer; border:none; background:transparent;
+    color: rgba(255,255,255,0.75);
+    transition: all 0.25s;
+    font-family: 'Baloo 2','Noto Sans Tamil',sans-serif;
+  }
+  .lang-btn.active {
+    background: #fff;
+    color: var(--gold-dark);
+    border-radius: 50px;
+  }
+
+  /* Cart button */
+  .cart-btn {
+    background: #fff;
+    border: none; border-radius: 50px;
+    padding: 8px 16px;
+    display: flex; align-items:center; gap:6px;
+    font-size: 1rem; font-weight:800;
+    color: var(--gold-dark);
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    transition: transform 0.15s;
+    position: relative;
+  }
+  .cart-btn:active { transform: scale(0.94); }
+  .cart-badge {
+    position: absolute; top:-6px; right:-6px;
+    background: #e53935; color:#fff;
+    border-radius:50%; width:20px; height:20px;
+    font-size:0.7rem; font-weight:900;
+    display:flex; align-items:center; justify-content:center;
+    display:none;
+  }
+
+  /* ──────────────────── HERO ──────────────────── */
+  .hero {
+    background: linear-gradient(160deg, #FFF0C0 0%, #FFD966 55%, #FFA500 100%);
+    padding: 36px 20px 28px;
+    text-align:center;
+    position: relative;
+    overflow:hidden;
+  }
+  .hero::after {
+    content:'';
+    position:absolute; bottom:-2px; left:0; right:0; height:30px;
+    background: var(--cream);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero-drops {
+    display:flex; justify-content:center; gap:8px; margin-bottom:12px;
+    font-size: 2.2rem;
+  }
+  .hero-title {
+    font-size: clamp(1.8rem,6vw,3rem); font-weight:900;
+    color: var(--gold-dark);
+    text-shadow: 0 2px 0 rgba(255,255,255,0.6);
+    line-height:1.1; margin-bottom:6px;
+  }
+  .hero-sub {
+    font-size: 1rem; color: var(--brown);
+    opacity:0.8; margin-bottom:20px;
+  }
+  .hero-badges {
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap;
+  }
+  .badge {
+    background: rgba(255,255,255,0.7);
+    border: 2px solid var(--gold-deep);
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size:0.85rem; font-weight:700; color:var(--gold-dark);
+    display:flex; align-items:center; gap:5px;
+    backdrop-filter:blur(4px);
+  }
+
+  /* ──────────────────── SECTION TITLE ──────────────────── */
+  .section-title {
+    text-align:center; padding:28px 16px 8px;
+    font-size:1.5rem; font-weight:900; color:var(--gold-dark);
+    letter-spacing:0.3px;
+  }
+  .section-title span { font-size:1.6rem; }
+
+  /* ──────────────────── PRODUCT GRID ──────────────────── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 22px;
+    padding: 16px 20px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Product Card */
+  .product-card {
+    background: var(--white);
+    border-radius: 24px;
+    overflow:hidden;
+    box-shadow: var(--shadow-gold);
+    border: 2px solid #FFE08A;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position:relative;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-deep); }
+
+  .product-card-top {
+    background: linear-gradient(145deg, #FFF5D0 0%, #FFE57A 100%);
+    padding: 28px 20px 18px;
+    text-align:center;
+    position:relative;
+  }
+  .product-icon-wrap {
+    width: 120px; height: 120px;
+    margin: 0 auto 10px;
+    background: radial-gradient(circle at 40% 35%, #FFFDE0 0%, #FFD966 70%, #E8A000 100%);
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 4.5rem;
+    box-shadow: 0 6px 24px rgba(200,134,10,0.4), inset 0 -4px 12px rgba(0,0,0,0.08);
+    position:relative;
+    overflow:hidden;
+  }
+  .product-icon-wrap::after {
+    content:'';
+    position:absolute; top:12px; left:24px;
+    width:28px; height:18px;
+    background: rgba(255,255,255,0.35);
+    border-radius:50%; transform:rotate(-35deg);
+  }
+
+  .product-name {
+    font-size:1.3rem; font-weight:900; color:var(--brown); margin-bottom:4px;
+  }
+  .product-tagline {
+    font-size:0.8rem; color:var(--amber); font-weight:600;
+  }
+  .pure-badge {
+    position:absolute; top:12px; right:14px;
+    background: var(--green-ok); color:#fff;
+    font-size:0.65rem; font-weight:800;
+    padding:3px 9px; border-radius:50px;
+    letter-spacing:0.5px;
+  }
+
+  .product-card-bottom {
+    padding: 16px 18px 18px;
+  }
+
+  /* Size selector */
+  .size-label {
+    font-size:0.78rem; font-weight:700; color:var(--gold-dark);
+    margin-bottom:8px; display:flex; align-items:center; gap:5px;
+  }
+  .size-buttons {
+    display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;
+  }
+  .size-btn {
+    flex:1; min-width:60px;
+    border: 2.5px solid var(--cream-dark);
+    border-radius:14px;
+    background: var(--cream);
+    padding: 10px 6px 8px;
+    cursor:pointer;
+    text-align:center;
+    transition: all 0.18s;
+    position:relative;
+  }
+  .size-btn .bottle-icon { font-size:1.6rem; display:block; line-height:1; }
+  .size-btn .bottle-ml   { font-size:0.75rem; font-weight:800; color:var(--brown); }
+  .size-btn .bottle-price{ font-size:0.85rem; font-weight:900; color:var(--gold-dark); margin-top:2px; }
+  .size-btn.selected {
+    border-color: var(--gold-deep);
+    background: linear-gradient(145deg, #FFF5CC, #FFE080);
+    box-shadow: 0 0 0 3px rgba(200,134,10,0.2);
+    transform: scale(1.04);
+  }
+
+  /* Quantity row */
+  .qty-row {
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .qty-ctrl {
+    display:flex; align-items:center; gap:0;
+    background: var(--cream-dark); border-radius:50px;
+    overflow:hidden;
+  }
+  .qty-ctrl button {
+    width:36px; height:36px;
+    background:transparent; border:none;
+    font-size:1.3rem; font-weight:900; color:var(--brown);
+    cursor:pointer; line-height:1;
+    transition:background 0.15s;
+  }
+  .qty-ctrl button:hover { background: rgba(200,134,10,0.2); }
+  .qty-ctrl span {
+    width:32px; text-align:center; font-size:1rem; font-weight:800; color:var(--brown);
+  }
+  .qty-total {
+    font-size:1.4rem; font-weight:900; color:var(--gold-dark);
+  }
+
+  /* Buy button */
+  .buy-btn {
+    width:100%;
+    background: linear-gradient(135deg, var(--amber) 0%, var(--gold-bright) 100%);
+    border:none; border-radius:16px;
+    padding: 16px;
+    font-size:1.15rem; font-weight:900;
+    color: var(--brown);
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    letter-spacing:0.5px;
+    box-shadow: 0 4px 20px rgba(224,123,0,0.45);
+    transition: transform 0.15s, box-shadow 0.15s;
+    font-family:'Baloo 2','Noto Sans Tamil',sans-serif;
+  }
+  .buy-btn:hover  { transform:scale(1.02); box-shadow: 0 6px 28px rgba(224,123,0,0.55); }
+  .buy-btn:active { transform:scale(0.97); }
+  .buy-btn-icon { font-size:1.5rem; }
+
+  /* ──────────────────── TRUST STRIP ──────────────────── */
+  .trust-strip {
+    background: linear-gradient(90deg, var(--gold-dark) 0%, var(--amber) 100%);
+    padding: 18px 20px;
+    display:flex; justify-content:center; gap:32px; flex-wrap:wrap;
+  }
+  .trust-item {
+    display:flex; align-items:center; gap:8px;
+    color:#fff; font-size:0.9rem; font-weight:700;
+  }
+  .trust-item span:first-child { font-size:1.5rem; }
+
+  /* ──────────────────── CART PANEL ──────────────────── */
+  .cart-overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:200;
+    display:none; opacity:0; transition: opacity 0.3s;
+  }
+  .cart-overlay.open { display:flex; opacity:1; }
+
+  .cart-panel {
+    position:fixed; right:0; top:0; bottom:0;
+    width: min(420px, 100vw);
+    background: var(--white);
+    z-index:201;
+    display:flex; flex-direction:column;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    border-left: 3px solid var(--gold-bright);
+  }
+  .cart-panel.open { transform: translateX(0); }
+
+  .cart-header {
+    background: linear-gradient(135deg, var(--gold-dark), var(--amber));
+    padding:18px 20px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .cart-header h2 { color:#fff; font-size:1.3rem; font-weight:900; }
+  .cart-close-btn {
+    background:rgba(255,255,255,0.25); border:none; border-radius:50%;
+    width:36px; height:36px; font-size:1.2rem; color:#fff;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+
+  .cart-items { flex:1; overflow-y:auto; padding:16px; }
+
+  .cart-item {
+    background: var(--cream);
+    border:2px solid #FFE08A; border-radius:16px;
+    padding:14px; margin-bottom:12px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .cart-item-icon { font-size:2.8rem; }
+  .cart-item-info { flex:1; }
+  .cart-item-name { font-size:1rem; font-weight:900; color:var(--brown); }
+  .cart-item-detail{ font-size:0.8rem; color:var(--amber); font-weight:600; }
+  .cart-item-price { font-size:1.2rem; font-weight:900; color:var(--gold-dark); }
+  .cart-item-remove {
+    background:none; border:none; font-size:1.3rem; cursor:pointer; opacity:0.5;
+    transition:opacity 0.15s;
+  }
+  .cart-item-remove:hover { opacity:1; }
+
+  .cart-empty {
+    text-align:center; padding:48px 20px;
+    color:#aaa;
+  }
+  .cart-empty .empty-icon { font-size:4rem; margin-bottom:12px; }
+
+  .cart-footer {
+    border-top:2px solid var(--cream-dark); padding:18px 20px;
+  }
+  .cart-total-row {
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:16px;
+  }
+  .cart-total-label { font-size:1rem; font-weight:700; color:var(--brown); }
+  .cart-total-amount{ font-size:2rem; font-weight:900; color:var(--gold-dark); }
+
+  .checkout-btn {
+    width:100%;
+    background: linear-gradient(135deg, var(--green-ok), #43A047);
+    border:none; border-radius:16px; padding:18px;
+    font-size:1.2rem; font-weight:900; color:#fff;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;
+    box-shadow: 0 4px 20px rgba(46,125,50,0.4);
+    transition:transform 0.15s;
+    font-family:'Baloo 2','Noto Sans Tamil',sans-serif;
+  }
+  .checkout-btn:hover { transform:scale(1.02); }
+
+  /* ──────────────────── CHECKOUT MODAL ──────────────────── */
+  .modal-overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:300;
+    display:none; align-items:flex-end; justify-content:center;
+  }
+  .modal-overlay.open { display:flex; }
+
+  .modal-sheet {
+    background: var(--white);
+    width: min(520px, 100vw);
+    max-height:92vh;
+    border-radius:28px 28px 0 0;
+    overflow-y:auto;
+    padding:28px 24px 36px;
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.3);
+  }
+
+  .modal-handle {
+    width:48px; height:5px; background:var(--cream-dark);
+    border-radius:50px; margin:0 auto 22px;
+  }
+
+  /* Step indicators */
+  .steps-bar {
+    display:flex; gap:6px; margin-bottom:24px; justify-content:center;
+  }
+  .step-dot {
+    flex:1; max-width:60px; height:6px; border-radius:50px;
+    background: var(--cream-dark); transition:background 0.3s;
+  }
+  .step-dot.done  { background: var(--green-ok); }
+  .step-dot.active{ background: var(--gold-bright); }
+
+  .step-screen { display:none; }
+  .step-screen.active { display:block; }
+
+  .step-title {
+    font-size:1.3rem; font-weight:900; color:var(--brown);
+    margin-bottom:4px; display:flex; align-items:center; gap:8px;
+  }
+  .step-sub {
+    font-size:0.82rem; color:#999; margin-bottom:20px;
+  }
+
+  /* Form fields */
+  .field-group { margin-bottom:16px; }
+  .field-label {
+    font-size:0.85rem; font-weight:700; color:var(--gold-dark);
+    margin-bottom:6px; display:flex; align-items:center; gap:5px;
+  }
+  .field-input {
+    width:100%; border: 2.5px solid var(--cream-dark); border-radius:14px;
+    padding:14px 16px; font-size:1rem; font-family:'Baloo 2','Noto Sans Tamil',sans-serif;
+    color:var(--brown); background:var(--cream);
+    outline:none; transition:border-color 0.2s;
+  }
+  .field-input:focus { border-color:var(--gold-bright); }
+  .field-input.textarea { min-height:90px; resize:none; }
+
+  /* Payment options */
+  .pay-options { display:flex; flex-direction:column; gap:12px; }
+  .pay-option {
+    border: 2.5px solid var(--cream-dark);
+    border-radius:18px; padding:16px 18px;
+    display:flex; align-items:center; gap:14px;
+    cursor:pointer; transition:all 0.18s;
+  }
+  .pay-option.selected {
+    border-color: var(--gold-bright);
+    background: linear-gradient(135deg, #FFFADC, #FFF0A0);
+    box-shadow: 0 0 0 3px rgba(245,197,24,0.25);
+  }
+  .pay-icon-big { font-size:2.4rem; }
+  .pay-name { font-size:1rem; font-weight:800; color:var(--brown); }
+  .pay-sub  { font-size:0.75rem; color:#888; }
+  .pay-logos { margin-left:auto; display:flex; gap:6px; }
+  .pay-logo-tag {
+    background:var(--brown); color:#fff;
+    font-size:0.65rem; font-weight:900;
+    padding:3px 7px; border-radius:6px; letter-spacing:0.4px;
+  }
+  .pay-logo-tag.gpay  { background:#4285F4; }
+  .pay-logo-tag.phone { background:#6739B7; }
+  .pay-logo-tag.card  { background:#1A1A2E; }
+  .pay-logo-tag.cod   { background:#2E7D32; }
+
+  /* Action buttons */
+  .action-row {
+    display:flex; gap:10px; margin-top:22px;
+  }
+  .back-btn {
+    flex:1; background:var(--cream); border:2px solid var(--cream-dark);
+    border-radius:14px; padding:15px; font-size:1rem; font-weight:700;
+    color:var(--brown); cursor:pointer;
+    font-family:'Baloo 2','Noto Sans Tamil',sans-serif;
+  }
+  .next-btn {
+    flex:2; background:linear-gradient(135deg, var(--amber), var(--gold-bright));
+    border:none; border-radius:14px; padding:15px;
+    font-size:1.05rem; font-weight:900; color:var(--brown);
+    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
+    box-shadow:0 4px 16px rgba(224,123,0,0.4);
+    font-family:'Baloo 2','Noto Sans Tamil',sans-serif;
+  }
+
+  /* Success screen */
+  .success-screen { text-align:center; padding:20px 0; }
+  .success-anim { font-size:5rem; animation: bounce 0.6s ease; }
+  @keyframes bounce {
+    0%   { transform:scale(0.3); opacity:0; }
+    60%  { transform:scale(1.15); }
+    100% { transform:scale(1); opacity:1; }
+  }
+  .success-title { font-size:1.6rem; font-weight:900; color:var(--green-ok); margin:12px 0 6px; }
+  .success-sub   { font-size:0.95rem; color:#777; margin-bottom:24px; }
+  .success-order {
+    background:linear-gradient(135deg,#FFF5CC,#FFE080);
+    border:2px solid var(--gold-bright); border-radius:16px;
+    padding:16px 20px; margin-bottom:20px; text-align:left;
+  }
+  .success-order-row { display:flex; justify-content:space-between; padding:4px 0; }
+  .srow-label { font-size:0.85rem; color:#888; font-weight:600; }
+  .srow-value { font-size:0.9rem; color:var(--brown); font-weight:800; }
+
+  .back-home-btn {
+    background:linear-gradient(135deg,var(--amber),var(--gold-bright));
+    border:none; border-radius:14px; padding:16px 32px;
+    font-size:1.1rem; font-weight:900; color:var(--brown);
+    cursor:pointer;
+    font-family:'Baloo 2','Noto Sans Tamil',sans-serif;
+  }
+
+  /* ──────────────────── FOOTER ──────────────────── */
+  footer {
+    background: var(--brown);
+    padding: 24px 20px;
+    text-align:center;
+    color: rgba(255,255,255,0.55);
+    font-size:0.82rem;
+  }
+  footer strong { color: var(--gold-bright); }
+
+  /* ──────────────────── TOAST ──────────────────── */
+  .toast {
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px);
+    background:var(--brown); color:#fff;
+    padding:12px 24px; border-radius:50px;
+    font-size:0.92rem; font-weight:700;
+    z-index:500; transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    white-space:nowrap;
+  }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .product-card { animation: fadeUp 0.4s ease both; }
+  .product-card:nth-child(2) { animation-delay:0.08s; }
+  .product-card:nth-child(3) { animation-delay:0.16s; }
+  .product-card:nth-child(4) { animation-delay:0.24s; }
+  .product-card:nth-child(5) { animation-delay:0.32s; }
+  .product-card:nth-child(6) { animation-delay:0.40s; }
+
+  /* Responsive */
+  @media(max-width:480px){
+    .products-grid { grid-template-columns:1fr; padding:12px 14px 28px; }
+    .trust-strip { gap:18px; }
+    .topbar { padding:10px 14px; }
+    .logo-text { font-size:1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ TOP BAR ══════════════════ -->
+<header class="topbar">
+  <div class="logo">
+    <span class="logo-icon">🫙</span>
+    <div>
+      <div class="logo-text" data-en="ChekkunOil" data-ta="செக்கு எண்ணெய்">ChekkunOil</div>
+      <div class="logo-sub" data-en="100% Pure Cold-Pressed" data-ta="100% தூய்மையான சுத்தமான எண்ணெய்">100% Pure Cold-Pressed</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('ta')">தமிழ்</button>
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 <span id="cart-count-top">0</span>
+      <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero">
+  <div class="hero-drops">🌿 💧 🫙 💧 🌾</div>
+  <h1 class="hero-title" data-en="Nature's Purest Oils" data-ta="இயற்கையின் தூய்மையான எண்ணெய்">Nature's Purest Oils</h1>
+  <p class="hero-sub" data-en="Straight from the wooden press • No chemicals" data-ta="மரச்செக்கிலிருந்து நேரடியாக • ரசாயனம் இல்லாமல்">Straight from the wooden press • No chemicals</p>
+  <div class="hero-badges">
+    <div class="badge">✅ <span data-en="Pure" data-ta="தூய்மை">Pure</span></div>
+    <div class="badge">🌱 <span data-en="Natural" data-ta="இயற்கை">Natural</span></div>
+    <div class="badge">🚚 <span data-en="Home Delivery" data-ta="வீட்டு டெலிவரி">Home Delivery</span></div>
+    <div class="badge">💵 <span data-en="Cash OK" data-ta="ரொக்கம் சரி">Cash OK</span></div>
+  </div>
+</section>
+
+<!-- ══════════════════ PRODUCTS ══════════════════ -->
+<h2 class="section-title"><span>🛍️</span> <span data-en="Choose Your Oil" data-ta="உங்கள் எண்ணெயை தேர்ந்தெடுங்கள்">Choose Your Oil</span></h2>
+
+<div class="products-grid" id="products-grid">
+  <!-- Rendered by JS -->
+</div>
+
+<!-- ══════════════════ TRUST STRIP ══════════════════ -->
+<div class="trust-strip">
+  <div class="trust-item"><span>🏡</span> <span data-en="Village Made" data-ta="கிராமத்தில் தயாரிக்கப்பட்டது">Village Made</span></div>
+  <div class="trust-item"><span>🔄</span> <span data-en="Easy Return" data-ta="எளிதான திரும்பப் பெறுதல்">Easy Return</span></div>
+  <div class="trust-item"><span>⭐</span> <span data-en="5000+ Happy Buyers" data-ta="5000+ மகிழ்ச்சியான வாடிக்கையாளர்கள்">5000+ Happy Buyers</span></div>
+  <div class="trust-item"><span>📦</span> <span data-en="Safe Packing" data-ta="பாதுகாப்பான பேக்கிங்">Safe Packing</span></div>
+</div>
+
+<footer>
+  <strong>ChekkunOil</strong> — Made with ❤️ in Tamil Nadu | <span data-en="For help, call us" data-ta="உதவிக்கு, எங்களை அழைக்கவும்">For help, call us</span>: <strong>📞 98765 43210</strong>
+</footer>
+
+<!-- ══════════════════ CART PANEL ══════════════════ -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h2>🛒 <span data-en="Your Cart" data-ta="உங்கள் கார்ட்">Your Cart</span></h2>
+    <button class="cart-close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label" data-en="Total Amount" data-ta="மொத்த தொகை">Total Amount</span>
+      <span class="cart-total-amount">₹<span id="cart-total">0</span></span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">
+      ✅ <span data-en="Proceed to Buy" data-ta="வாங்க தொடரவும்">Proceed to Buy</span>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════ CHECKOUT MODAL ══════════════════ -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+
+    <!-- Step bar -->
+    <div class="steps-bar">
+      <div class="step-dot active" id="sdot-1"></div>
+      <div class="step-dot" id="sdot-2"></div>
+      <div class="step-dot" id="sdot-3"></div>
+    </div>
+
+    <!-- Step 1: Address -->
+    <div class="step-screen active" id="step-1">
+      <div class="step-title">📍 <span data-en="Delivery Address" data-ta="டெலிவரி முகவரி">Delivery Address</span></div>
+      <div class="step-sub" data-en="Where should we deliver?" data-ta="நாங்கள் எங்கு டெலிவரி செய்ய வேண்டும்?">Where should we deliver?</div>
+
+      <div class="field-group">
+        <div class="field-label">👤 <span data-en="Your Name" data-ta="உங்கள் பெயர்">Your Name</span></div>
+        <input class="field-input" id="f-name" type="text" placeholder="உங்கள் பெயர் / Your Name" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">📱 <span data-en="Phone Number" data-ta="தொலைபேசி எண்">Phone Number</span></div>
+        <input class="field-input" id="f-phone" type="tel" placeholder="98765 43210" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">📍 <span data-en="Full Address" data-ta="முழு முகவரி">Full Address</span></div>
+        <textarea class="field-input textarea" id="f-address" placeholder="வீடு / தெரு / மாவட்டம்&#10;House / Street / District"></textarea>
+      </div>
+
+      <div class="action-row">
+        <button class="back-btn" onclick="closeCheckout()">✕ <span data-en="Cancel" data-ta="ரத்து செய்">Cancel</span></button>
+        <button class="next-btn" onclick="goStep(2)">
+          <span data-en="Next: Payment" data-ta="அடுத்து: கட்டணம்">Next: Payment</span> ➔
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: Payment -->
+    <div class="step-screen" id="step-2">
+      <div class="step-title">💳 <span data-en="Choose Payment" data-ta="கட்டண முறையை தேர்வு செய்யுங்கள்">Choose Payment</span></div>
+      <div class="step-sub" data-en="How do you want to pay?" data-ta="நீங்கள் எவ்வாறு பணம் செலுத்த விரும்புகிறீர்கள்?">How do you want to pay?</div>
+
+      <div class="pay-options">
+        <div class="pay-option" id="pay-upi" onclick="selectPay('upi')">
+          <span class="pay-icon-big">📲</span>
+          <div>
+            <div class="pay-name" data-en="UPI / QR Pay" data-ta="யூபிஐ / கியூஆர் பே">UPI / QR Pay</div>
+            <div class="pay-sub" data-en="GPay, PhonePe, Paytm" data-ta="ஜி-பே, போன்பே, பேடிஎம்">GPay, PhonePe, Paytm</div>
+          </div>
+          <div class="pay-logos">
+            <span class="pay-logo-tag gpay">GPay</span>
+            <span class="pay-logo-tag phone">PhonePe</span>
+          </div>
+        </div>
+
+        <div class="pay-option" id="pay-card" onclick="selectPay('card')">
+          <span class="pay-icon-big">💳</span>
+          <div>
+            <div class="pay-name" data-en="Card Payment" data-ta="கார்டு கட்டணம்">Card Payment</div>
+            <div class="pay-sub" data-en="Debit / Credit Card" data-ta="டெபிட் / கிரெடிட் கார்டு">Debit / Credit Card</div>
+          </div>
+          <div class="pay-logos"><span class="pay-logo-tag card">CARD</span></div>
+        </div>
+
+        <div class="pay-option selected" id="pay-cod" onclick="selectPay('cod')">
+          <span class="pay-icon-big">💵</span>
+          <div>
+            <div class="pay-name" data-en="Cash on Delivery" data-ta="டெலிவரியில் பணம் (COD)">Cash on Delivery</div>
+            <div class="pay-sub" data-en="Pay when you get the oil" data-ta="எண்ணெய் வரும்போது பணம் தாருங்கள்">Pay when you get the oil</div>
+          </div>
+          <div class="pay-logos"><span class="pay-logo-tag cod">COD</span></div>
+        </div>
+      </div>
+
+      <div class="cart-total-row" style="margin-top:18px; padding-top:14px; border-top:2px solid var(--cream-dark);">
+        <span class="cart-total-label" data-en="Pay Total" data-ta="மொத்த தொகை செலுத்துங்கள்">Pay Total</span>
+        <span class="cart-total-amount">₹<span id="pay-total">0</span></span>
+      </div>
+
+      <div class="action-row">
+        <button class="back-btn" onclick="goStep(1)">◀ <span data-en="Back" data-ta="திரும்பு">Back</span></button>
+        <button class="next-btn" onclick="placeOrder()">
+          ✅ <span data-en="Place Order" data-ta="ஆர்டர் கொடுங்கள்">Place Order</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 3: Success -->
+    <div class="step-screen" id="step-3">
+      <div class="success-screen">
+        <div class="success-anim">🎉</div>
+        <div class="success-title" data-en="Order Placed!" data-ta="ஆர்டர் வைக்கப்பட்டது!">Order Placed!</div>
+        <div class="success-sub" data-en="Your oil is on the way 🚚" data-ta="உங்கள் எண்ணெய் வழியில் உள்ளது 🚚">Your oil is on the way 🚚</div>
+        <div class="success-order" id="order-summary"></div>
+        <button class="back-home-btn" onclick="resetAll()">
+          🏠 <span data-en="Back to Home" data-ta="முகப்புக்கு திரும்பு">Back to Home</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ───────────── DATA ─────────────
+const products = [
+  {
+    id:'coconut', icon:'🥥', iconExtra:'💧',
+    en:{ name:'Coconut Oil', tag:'Cold-Pressed Naadan' },
+    ta:{ name:'தேங்காய் எண்ணெய்', tag:'குளிர் அழுத்தம் நாடான்' },
+    prices:{ '250ml':120, '500ml':220, '1L':420, '5L':1950 }
+  },
+  {
+    id:'groundnut', icon:'🥜', iconExtra:'🫙',
+    en:{ name:'Groundnut Oil', tag:'Traditional Wood Press' },
+    ta:{ name:'கடலை எண்ணெய்', tag:'பாரம்பரிய மரச்செக்கு' },
+    prices:{ '250ml':100, '500ml':190, '1L':360, '5L':1650 }
+  },
+  {
+    id:'sesame', icon:'🌾', iconExtra:'💛',
+    en:{ name:'Sesame Oil', tag:'Gingelly / Chekku' },
+    ta:{ name:'நல்லெண்ணெய்', tag:'கிங்கெல்லி / சேக்கு' },
+    prices:{ '250ml':140, '500ml':265, '1L':510, '5L':2400 }
+  },
+  {
+    id:'castor', icon:'🌿', iconExtra:'🟤',
+    en:{ name:'Castor Oil', tag:'Pure Medicinal Grade' },
+    ta:{ name:'ஆமணக்கு எண்ணெய்', tag:'தூய மருத்துவ தரம்' },
+    prices:{ '250ml':130, '500ml':245, '1L':470, '5L':2100 }
+  },
+  {
+    id:'neem', icon:'🍀', iconExtra:'💚',
+    en:{ name:'Neem Oil', tag:'Natural Pesticide & Skin' },
+    ta:{ name:'வேப்பெண்ணெய்', tag:'இயற்கை பூச்சிக்கொல்லி' },
+    prices:{ '250ml':95, '500ml':175, '1L':330, '5L':1450 }
+  },
+  {
+    id:'mustard', icon:'🌻', iconExtra:'🟡',
+    en:{ name:'Mustard Oil', tag:'Pungent & Pure' },
+    ta:{ name:'கடுகு எண்ணெய்', tag:'கூர்மையான & தூய்மையான' },
+    prices:{ '250ml':90, '500ml':170, '1L':320, '5L':1400 }
+  }
+];
+
+const sizeIcons = { '250ml':'🧴', '500ml':'🫙', '1L':'🍶', '5L':'🪣' };
+let lang = 'en';
+let cart = [];
+let selectedPayment = 'cod';
+
+// ───────────── LANGUAGE ─────────────
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn:nth-child(${l==='en'?1:2})`).classList.add('active');
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = el.dataset[l] || el.dataset.en;
+  });
+  renderProducts();
+  renderCartItems();
+}
+
+// ───────────── RENDER PRODUCTS ─────────────
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = products.map(p => {
+    const info = lang==='ta' ? p.ta : p.en;
+    const sizes = Object.entries(p.prices);
+    return `
+    <div class="product-card" id="card-${p.id}">
+      <div class="product-card-top">
+        <span class="pure-badge">${lang==='ta'?'தூய்மை':'100% Pure'}</span>
+        <div class="product-icon-wrap">${p.icon}</div>
+        <div class="product-name">${info.name}</div>
+        <div class="product-tagline">${info.tag}</div>
+      </div>
+      <div class="product-card-bottom">
+        <div class="size-label">📦 ${lang==='ta'?'அளவு தேர்ந்தெடுங்கள்':'Select Size'}</div>
+        <div class="size-buttons" id="sizes-${p.id}">
+          ${sizes.map(([sz,pr],i)=>`
+            <div class="size-btn ${i===1?'selected':''}" onclick="selectSize('${p.id}','${sz}',this)">
+              <span class="bottle-icon">${sizeIcons[sz]}</span>
+              <span class="bottle-ml">${sz}</span>
+              <span class="bottle-price">₹${pr}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="qty-row">
+          <div class="qty-ctrl">
+            <button onclick="changeQty('${p.id}',-1)">−</button>
+            <span id="qty-${p.id}">1</span>
+            <button onclick="changeQty('${p.id}',1)">+</button>
+          </div>
+          <span class="qty-total">₹<span id="total-${p.id}">${sizes[1][1]}</span></span>
+        </div>
+
+        <button class="buy-btn" onclick="addToCart('${p.id}')">
+          <span class="buy-btn-icon">🛒</span>
+          <span>${lang==='ta'?'இப்போதே வாங்கு':'Buy Now'}</span>
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+
+  // init state
+  products.forEach(p => {
+    p._selectedSize = '500ml';
+    p._qty = 1;
+  });
+}
+
+function selectSize(pid, sz, el) {
+  document.querySelectorAll(`#sizes-${pid} .size-btn`).forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  const p = products.find(x=>x.id===pid);
+  p._selectedSize = sz;
+  updateCardTotal(p);
+}
+
+function changeQty(pid, delta) {
+  const p = products.find(x=>x.id===pid);
+  p._qty = Math.max(1, (p._qty||1)+delta);
+  document.getElementById(`qty-${pid}`).textContent = p._qty;
+  updateCardTotal(p);
+}
+
+function updateCardTotal(p) {
+  const price = p.prices[p._selectedSize||'500ml'] * (p._qty||1);
+  document.getElementById(`total-${p.id}`).textContent = price;
+}
+
+// ───────────── CART ─────────────
+function addToCart(pid) {
+  const p = products.find(x=>x.id===pid);
+  const sz = p._selectedSize || '500ml';
+  const qty = p._qty || 1;
+  const price = p.prices[sz];
+  const key = `${pid}-${sz}`;
+  const existing = cart.find(c=>c.key===key);
+  if(existing) { existing.qty += qty; }
+  else { cart.push({ key, pid, icon:p.icon, name:lang==='ta'?p.ta.name:p.en.name, size:sz, price, qty }); }
+  updateCartBadge();
+  showToast(lang==='ta'?'கார்டில் சேர்க்கப்பட்டது ✅':'Added to Cart ✅');
+}
+
+function updateCartBadge() {
+  const total = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cart-count-top').textContent = total;
+  const badge = document.getElementById('cart-badge');
+  badge.textContent = total;
+  badge.style.display = total>0 ? 'flex':'none';
+}
+
+function renderCartItems() {
+  const list = document.getElementById('cart-items-list');
+  if(cart.length===0) {
+    list.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><div>${lang==='ta'?'கார்ட் காலியாக உள்ளது':'Cart is empty'}</div></div>`;
+  } else {
+    list.innerHTML = cart.map((c,i)=>`
+      <div class="cart-item">
+        <span class="cart-item-icon">${c.icon}</span>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${lang==='ta'?(products.find(p=>p.id===c.pid).ta.name):c.name}</div>
+          <div class="cart-item-detail">${c.size} × ${c.qty}</div>
+        </div>
+        <span class="cart-item-price">₹${c.price*c.qty}</span>
+        <button class="cart-item-remove" onclick="removeFromCart(${i})">🗑️</button>
+      </div>`).join('');
+  }
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('cart-total').textContent = total;
+  document.getElementById('pay-total').textContent = total;
+}
+
+function removeFromCart(i) {
+  cart.splice(i,1);
+  updateCartBadge();
+  renderCartItems();
+}
+
+function openCart() {
+  renderCartItems();
+  document.getElementById('cart-overlay').classList.add('open');
+  document.getElementById('cart-panel').classList.add('open');
+}
+function closeCart() {
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.getElementById('cart-panel').classList.remove('open');
+}
+
+// ───────────── CHECKOUT ─────────────
+let currentStep = 1;
+
+function openCheckout() {
+  if(cart.length===0){ showToast(lang==='ta'?'முதலில் எண்ணெய் சேர்க்கவும்':'Add oils first!'); return; }
+  closeCart();
+  document.getElementById('pay-total').textContent = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  goStep(1);
+  document.getElementById('checkout-modal').classList.add('open');
+}
+function closeCheckout() {
+  document.getElementById('checkout-modal').classList.remove('open');
+}
+
+function goStep(n) {
+  if(n===2) {
+    const name=document.getElementById('f-name').value.trim();
+    const phone=document.getElementById('f-phone').value.trim();
+    const addr=document.getElementById('f-address').value.trim();
+    if(!name||!phone||!addr){ showToast(lang==='ta'?'அனைத்து தகவல்களையும் நிரப்பவும்':'Please fill all fields'); return; }
+  }
+  currentStep = n;
+  document.querySelectorAll('.step-screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(`step-${n}`).classList.add('active');
+  ['sdot-1','sdot-2','sdot-3'].forEach((id,i)=>{
+    const dot=document.getElementById(id);
+    dot.className='step-dot';
+    if(i+1<n) dot.classList.add('done');
+    else if(i+1===n) dot.classList.add('active');
+  });
+}
+
+function selectPay(method) {
+  selectedPayment = method;
+  document.querySelectorAll('.pay-option').forEach(el=>el.classList.remove('selected'));
+  document.getElementById(`pay-${method}`).classList.add('selected');
+}
+
+function placeOrder() {
+  const name=document.getElementById('f-name').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const addr=document.getElementById('f-address').value.trim();
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const orderId='ORD'+Math.floor(Math.random()*90000+10000);
+  const payLabels={upi:'UPI / QR Pay', card:'Card Payment', cod:'Cash on Delivery'};
+  document.getElementById('order-summary').innerHTML=`
+    <div class="success-order-row"><span class="srow-label">${lang==='ta'?'ஆர்டர் எண்':'Order No'}</span><span class="srow-value">${orderId}</span></div>
+    <div class="success-order-row"><span class="srow-label">${lang==='ta'?'பெயர்':'Name'}</span><span class="srow-value">${name}</span></div>
+    <div class="success-order-row"><span class="srow-label">${lang==='ta'?'தொலைபேசி':'Phone'}</span><span class="srow-value">${phone}</span></div>
+    <div class="success-order-row"><span class="srow-label">${lang==='ta'?'கட்டணம்':'Payment'}</span><span class="srow-value">${payLabels[selectedPayment]}</span></div>
+    <div class="success-order-row"><span class="srow-label">${lang==='ta'?'மொத்தம்':'Total'}</span><span class="srow-value" style="color:var(--gold-dark);font-size:1.1rem">₹${total}</span></div>
+  `;
+  goStep(3);
+}
+
+function resetAll() {
+  cart=[];
+  updateCartBadge();
+  document.getElementById('f-name').value='';
+  document.getElementById('f-phone').value='';
+  document.getElementById('f-address').value='';
+  closeCheckout();
+  renderProducts();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ───────────── TOAST ─────────────
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ───────────── INIT ─────────────
+renderProducts();
+</script>
+</body>
+</html>
